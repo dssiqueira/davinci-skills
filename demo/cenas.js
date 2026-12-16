@@ -348,7 +348,8 @@ function cenaTransformacao(canvas) {
 const EIXOS = {
   etapas: ['contexto', 'direção', 'sistema', 'crítica', 'entrega'],
   tipos: ['landing', 'institucional', 'portal', 'painel'],
-  disciplinas: ['acessibilidade', 'texto', 'movimento', 'formulários', 'estados', 'performance']
+  disciplinas: ['acessibilidade', 'texto', 'movimento', 'formulários', 'estados', 'performance'],
+  plataformas: ['responsivo', 'android', 'ios']
 };
 function cenaEixos(canvas) {
   const { renderer, scene, camera, ajustarLinhas } = base(canvas, { fov: 30 });
@@ -358,9 +359,10 @@ function cenaEixos(canvas) {
   const nucleoR = rotulo('davinci', { tam: 52, altura: 0.36, cor: COR.sanguinea, fundo: COR.fundo, pad: 8 });
   armila.add(nucleo); scene.add(nucleoR);
   const aneis = [
-    { nome: 'etapas', r: 1.55, inc: [0.55, 0.25, 0], cor: COR.tinta, rot: 'etapas', ang: 1.55 },
-    { nome: 'tipos', r: 2.45, inc: [-0.5, 0.45, 0.15], cor: COR.construcao, rot: 'tipos de projeto', ang: 2.0 },
-    { nome: 'disciplinas', r: 3.35, inc: [0.25, -0.5, -0.2], cor: COR.construcao, rot: 'disciplinas', trac: true, ang: 1.22 }
+    { nome: 'plataformas', r: 0.95, inc: [-0.2, -0.35, 0.4], cor: COR.sanguinea, rot: 'plataformas', ang: 4.75, off: 0.0, trac: true },
+    { nome: 'etapas', r: 1.6, inc: [0.55, 0.25, 0], cor: COR.tinta, rot: 'etapas', ang: 1.55 },
+    { nome: 'tipos', r: 2.4, inc: [-0.5, 0.45, 0.15], cor: COR.construcao, rot: 'tipos de projeto', ang: 2.0 },
+    { nome: 'disciplinas', r: 3.2, inc: [0.25, -0.5, -0.2], cor: COR.construcao, rot: 'disciplinas', trac: true, ang: 1.22 }
   ];
   const nos = {};
   aneis.forEach((a) => {
@@ -370,7 +372,7 @@ function cenaEixos(canvas) {
     const rr = rotulo(a.rot, { tam: 34, altura: 0.3, cor: COR.construcao, peso: 500 }); scene.add(rr); a.pr = pr; a.rr = rr;
     const lista = EIXOS[a.nome];
     lista.forEach((n, i) => {
-      const ang = (i / lista.length) * Math.PI * 2 - 0.35;
+      const ang = (i / lista.length) * Math.PI * 2 + (a.off ?? -0.35);
       const p = new THREE.Object3D(); p.position.set(Math.cos(ang) * a.r, Math.sin(ang) * a.r, 0); g.add(p);
       const bola = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 12), new THREE.MeshBasicMaterial({ color: COR.tinta, transparent: true }));
       p.add(bola);
@@ -385,7 +387,7 @@ function cenaEixos(canvas) {
   const hudTxt = (s, o) => { const r = rotulo(s, { ...o, altura: (o.tam || 30) * 1.35 + 14 }); hud.add(r); return r; };
   const pedido = hudTxt('“Refaça a landing do escritório”', { tam: 30, cor: COR.tinta, peso: 500, fam: 'Barlow' });
   pedido.position.set(40 + pedido.userData.largura / 2, canvas.height - 56, 0);
-  const passos = ['davinci', 'contexto', 'direção', 'landing', 'texto', 'crítica', 'entrega'];
+  const passos = ['davinci', 'contexto', 'direção', 'landing', 'responsivo', 'texto', 'crítica', 'entrega'];
   const linhasHud = passos.map((p, i) => {
     const r = hudTxt(`${i + 1}  ${p}`, { tam: 26, cor: COR.tinta, peso: 500 });
     r.position.set(48 + r.userData.largura / 2, canvas.height - 112 - i * 38, 0); guardarOpacidade(r); return r;
@@ -397,7 +399,7 @@ function cenaEixos(canvas) {
   const rastro = []; for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), new THREE.MeshBasicMaterial({ color: COR.sanguinea, transparent: true })); scene.add(m); rastro.push(m); }
   ajustarLinhas();
 
-  const P = 11, INI = 1.0, D = 1.15;
+  const P = 11.5, INI = 0.9, D = 1.05;
   const posNo = (n, v = new THREE.Vector3()) => (n === 'davinci' ? nucleo.getWorldPosition(v) : nos[n].p.getWorldPosition(v));
   const quadro = (t) => {
     t = ((t % P) + P) % P;
@@ -408,9 +410,11 @@ function cenaEixos(canvas) {
     const k = (t - INI) / D;
     const passo = Math.floor(k);
     // nós e rótulos
+    const centro = nucleo.getWorldPosition(new THREE.Vector3());
     for (const [n, o] of Object.entries(nos)) {
       const w = o.p.getWorldPosition(new THREE.Vector3());
-      o.r.position.copy(w).add(new THREE.Vector3(0.12 + o.r.userData.largura / 2, 0.16, 0)); o.r.lookAt(camera.position);
+      const lado = o.eixo === 'plataformas' && w.x < centro.x ? -1 : 1; // rótulos do anel interno vão para fora
+      o.r.position.copy(w).add(new THREE.Vector3(lado * (0.12 + o.r.userData.largura / 2), 0.16, 0)); o.r.lookAt(camera.position);
       const iP = passos.indexOf(n);
       const aceso = iP >= 0 && k >= iP - 0.05 && t < P - 0.6;
       o.bola.material.color.setHex(aceso ? COR.sanguinea : COR.tinta);
@@ -419,7 +423,7 @@ function cenaEixos(canvas) {
       o.r.material.color.setHex(aceso ? COR.sanguinea : 0xffffff);
     }
     aneis.forEach((a) => { a.rr.position.copy(a.pr.getWorldPosition(new THREE.Vector3())).add(new THREE.Vector3(0.08 + a.rr.userData.largura / 2, 0.14, 0)); a.rr.lookAt(camera.position); });
-    nucleoR.position.copy(posNo('davinci')).add(new THREE.Vector3(0, -0.72, 0)); nucleoR.lookAt(camera.position);
+    nucleoR.position.copy(posNo('davinci')).add(new THREE.Vector3(0.05, 0.6, 0.6)); nucleoR.lookAt(camera.position);
     // pulso
     const ok = k >= 0 && k < passos.length - 1 && t < P - 0.6;
     pulso.visible = ok;
@@ -437,7 +441,7 @@ function cenaEixos(canvas) {
     renderer.autoClear = true; renderer.render(scene, camera);
     renderer.autoClear = false; renderer.render(hud, hcam); renderer.autoClear = true;
   };
-  return { quadro, periodo: P, quadroEstatico: INI + D * 6 + 0.5 };
+  return { quadro, periodo: P, quadroEstatico: INI + D * 7 + 0.5 };
 }
 
 export async function carregarFontes(base = './fontes/') {

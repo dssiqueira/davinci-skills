@@ -49,7 +49,7 @@ escolha certa, se o brief pedir. O que não pode é aparecer por omissão.
 <div align="center">
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/eixos.png">
-  <img src="assets/eixos.gif" width="800" alt="Esfera armilar com o núcleo davinci e três anéis: etapas, tipos de projeto e disciplinas. Para o pedido refaça a landing do escritório, um pulso acende em ordem davinci, contexto, direção, landing, texto, crítica e entrega, enquanto a lista dos passos aparece à esquerda.">
+  <img src="assets/eixos.gif" width="800" alt="Esfera armilar com o núcleo davinci, um anel interno de plataformas (responsivo, android, ios) e três anéis: etapas, tipos de projeto e disciplinas. Para o pedido refaça a landing do escritório, um pulso acende em ordem davinci, contexto, direção, landing, responsivo, texto, crítica e entrega, enquanto a lista dos passos aparece à esquerda.">
 </picture>
 </div>
 
