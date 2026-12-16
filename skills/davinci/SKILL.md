@@ -1,6 +1,6 @@
 ---
 name: davinci
-description: Ponto de entrada do método DaVinci para interfaces sem cara de IA. Use quando alguém pedir para criar, refazer, revisar ou entregar uma landing page, site institucional, portal de conteúdo ou painel administrativo e não estiver claro qual skill DaVinci aplicar. Lê o DAVINCI.md do projeto, descobre a etapa do trabalho e encaminha para a skill certa.
+description: Ponto de entrada do método DaVinci para interfaces sem cara de IA. Use quando alguém pedir para criar, refazer, revisar ou entregar uma landing page, site institucional, portal de conteúdo, painel administrativo ou app Android/iOS e não estiver claro qual skill DaVinci aplicar. Lê o DAVINCI.md do projeto, descobre a etapa do trabalho e encaminha para a skill certa.
 ---
 
 # DaVinci: roteador
@@ -31,7 +31,19 @@ Sempre que houver construção ou revisão, carregue também UMA skill de tipo:
 `davinci-painel`. Se o projeto mistura tipos (ex.: site institucional com
 área logada), trate cada área com sua skill.
 
-## 4. Chame a disciplina só quando o problema for dela
+## 4. Some a plataforma quando não for só web de desktop
+
+| Onde roda | Skill |
+|---|---|
+| Web no celular e no tablet, responsivo, PWA | `davinci-responsivo` |
+| App Android nativo (Compose ou Views) | `davinci-android` |
+| App iOS ou iPadOS nativo (SwiftUI ou UIKit) | `davinci-ios` |
+
+Todo projeto web passa por `davinci-responsivo` antes da entrega. App nativo
+usa a skill da plataforma no lugar da skill de tipo de site; as etapas e
+disciplinas continuam valendo.
+
+## 5. Chame a disciplina só quando o problema for dela
 
 | Sintoma | Skill |
 |---|---|
@@ -50,7 +62,8 @@ checagem sem foco; prefira `davinci-critica`, que cobre todas por amostragem.
 1. `davinci-contexto` escreve o DAVINCI.md.
 2. `davinci-direcao` propõe 2 ou 3 direções; o usuário escolhe uma.
 3. `davinci-sistema` transforma a direção em tokens.
-4. Construção com a skill do tipo + disciplinas sob demanda.
+4. Construção com a skill do tipo (ou da plataforma) + disciplinas sob
+   demanda; `davinci-responsivo` em todo projeto web.
 5. `davinci-critica` em cada tela importante, antes de mostrar.
 6. `davinci-entrega` fecha com axe, Lighthouse, checagem manual e relatório.
 

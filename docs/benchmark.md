@@ -20,6 +20,8 @@ por tipo de projeto e sem profundidade por disciplina.
 | [anti-ui-slop (UIZZE)](https://github.com/github/awesome-copilot/tree/main/skills/anti-ui-slop) | Skill com playbooks por modo e portão final | Carregar um playbook por pedido (aqui: uma skill de tipo e no máximo duas disciplinas); renderizar e inspecionar antes de entregar | Dependência de MCP pago |
 | [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Skill para sites de empresa com verificador no navegador | Portão de entrega verificado em navegador real | Regras fixas de estética ("uma seção por tela") que viram outro template |
 | [21st MCP](https://21st.dev/mcp) e [React Bits](https://reactbits.dev/) | Catálogos de componentes e efeitos | Usar como matéria-prima com crivo: trocar pelo sistema de tokens, a11y, reduced-motion, um efeito por página | Copiar o visual padrão |
+| [Material 3](https://m3.material.io/), [Android 16](https://android-developers.googleblog.com/2025/06/android-16-is-here.html) e documentação de acessibilidade do Android | Diretrizes oficiais de app Android | Window size classes, edge-to-edge e voltar preditivo obrigatórios com alvo API 36, apps que ignoram trava de orientação em telas ≥ 600 dp, 48 dp, texto em sp, TalkBack, `announceForAccessibility` descontinuado | Usar o kit Material sem marca (FAB em toda tela, cards iguais) |
+| [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) e [rótulos de acessibilidade da App Store](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/overview-of-accessibility-nutrition-labels) | Diretrizes oficiais da Apple | Navegação nativa, Liquid Glass só na camada de controle, Dynamic Type até AX5, 44 pt, VoiceOver, preferências de acessibilidade, declarar só o que foi testado | Imitar o vidro com blur próprio |
 | [Awesome Cursor Rules](https://github.com/PatrickJS/awesome-cursorrules) e regras `.mdc` | Coleção de regras por stack | Regras escopadas por tipo de arquivo; tom imperativo e curto | A maioria trata de convenção de framework, não de design |
 
 ## Padrões que se repetem nas melhores
@@ -42,6 +44,7 @@ por tipo de projeto e sem profundidade por disciplina.
 | Roteador | `davinci` |
 | Etapas | `davinci-contexto`, `davinci-direcao`, `davinci-sistema`, `davinci-critica`, `davinci-entrega` |
 | Tipos de projeto | `davinci-landing`, `davinci-institucional`, `davinci-portal`, `davinci-painel` |
+| Mobile e plataformas | `davinci-responsivo`, `davinci-android`, `davinci-ios` |
 | Disciplinas | `davinci-acessibilidade`, `davinci-texto`, `davinci-movimento`, `davinci-formularios`, `davinci-estados`, `davinci-performance` |
 
 O que o DaVinci tem que as outras não juntam: português do Brasil e

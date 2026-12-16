@@ -7,9 +7,9 @@
 
 # DaVinci skills
 
-**Skills para o Claude (e outros agentes) criarem interfaces sem cara de IA,<br>com WCAG 2.2 AA, heurísticas de Nielsen e entrega medida.**
+**Skills para o Claude (e outros agentes) criarem interfaces sem cara de IA,<br>na web, no Android e no iOS, com WCAG 2.2 AA, heurísticas de Nielsen e entrega medida.**
 
-[Instalar](#instalar) · [As 16 skills](#as-16-skills) · [Como usar](#como-usar) · [Benchmark](docs/benchmark.md) · [Animações ao vivo](https://dssiqueira.github.io/davinci-skills/demo/)
+[Instalar](#instalar) · [As 19 skills](#as-19-skills) · [Como usar](#como-usar) · [Benchmark](docs/benchmark.md) · [Animações ao vivo](https://dssiqueira.github.io/davinci-skills/demo/)
 
 </div>
 
@@ -53,11 +53,13 @@ escolha certa, se o brief pedir. O que não pode é aparecer por omissão.
 </picture>
 </div>
 
-As skills se organizam em três eixos. A skill `davinci` lê o pedido e
-combina **uma etapa**, **um tipo de projeto** e **no máximo duas
-disciplinas**. Carregar tudo de uma vez vira lista de checagem sem foco.
+As skills se organizam em três eixos, mais a plataforma. A skill `davinci`
+lê o pedido e combina **uma etapa**, **um tipo de projeto** (ou a
+plataforma, no app nativo) e **no máximo duas disciplinas**. Todo projeto
+web passa também pela `davinci-responsivo`. Carregar tudo de uma vez vira
+lista de checagem sem foco.
 
-## As 16 skills
+## As 19 skills
 
 ### Roteador
 
@@ -83,6 +85,14 @@ disciplinas**. Carregar tudo de uma vez vira lista de checagem sem foco.
 | [`davinci-institucional`](skills/davinci-institucional/SKILL.md) | Empresas, órgãos públicos, ONGs: tarefas do visitante, arquitetura de informação, eMAG, governança |
 | [`davinci-portal`](skills/davinci-portal/SKILL.md) | Notícias, blogs, documentação: templates, hierarquia editorial, leitura longa, busca, publicidade sem CLS |
 | [`davinci-painel`](skills/davinci-painel/SKILL.md) | Painéis e SaaS logado: objetos, densidade, tabelas acessíveis, ações destrutivas, gráficos, INP |
+
+### Mobile e plataformas
+
+| Skill | Para |
+|---|---|
+| [`davinci-responsivo`](skills/davinci-responsivo/SKILL.md) | Web no celular e no tablet: mobile-first, container queries, `dvh` e safe areas, toque, teclado virtual, tabelas e teste em aparelho real |
+| [`davinci-android`](skills/davinci-android/SKILL.md) | Apps Android: Material 3 com a marca, window size classes, edge-to-edge e voltar preditivo do Android 16, 48 dp, TalkBack |
+| [`davinci-ios`](skills/davinci-ios/SKILL.md) | Apps iOS e iPadOS: HIG, navegação nativa, Liquid Glass com legibilidade, Dynamic Type até AX5, 44 pt, VoiceOver, rótulos da App Store |
 
 ### Disciplinas
 
@@ -140,6 +150,12 @@ Fale normalmente; as skills são escolhidas pela descrição. Ou chame pelo nome
 Vamos refazer a landing do escritório de contabilidade.
 → davinci → davinci-contexto → davinci-direcao → davinci-landing + davinci-texto
 
+Revisa a tela de checkout do app no iPhone?
+→ davinci-critica + davinci-ios + davinci-formularios
+
+No celular o menu cobre o botão de comprar e o teclado esconde o campo.
+→ davinci-responsivo
+
 Essa tela de pedidos está com cara de template. Critica?
 → davinci-critica + davinci-painel
 
@@ -196,7 +212,7 @@ Raio 0 em superfícies; sombra só em menu e modal; ação #C2410C (5,1:1 no bra
 |---|---|
 | Acessibilidade | WCAG 2.2 AA; axe sem violações sérias ou críticas; Lighthouse Acessibilidade 100 |
 | Performance (p75, mobile) | LCP ≤ 2,5 s · INP ≤ 200 ms · CLS ≤ 0,1 · Lighthouse 90+ |
-| Toque | 24x24 px mínimo; 44x44 px nas ações principais no mobile |
+| Toque | Web: 24x24 px mínimo e 44x44 px nas ações principais no mobile · Android: 48 dp · iOS: 44 pt |
 | Identidade | No máximo um sinal de cara de IA por tela, e com justificativa |
 
 ## De onde veio
@@ -206,7 +222,8 @@ design e frontend: a `frontend-design` da Anthropic, Impeccable, as Web
 Interface Guidelines da Vercel, as Web Quality Skills do Addy Osmani,
 AccessLint, a skill de design engineering do Emil Kowalski,
 interface-design, UI UX Pro Max, anti-ui-slop, Taste Skill, 21st MCP e
-coleções de regras do Cursor. O que adotamos de cada uma, e o que deixamos
+coleções de regras do Cursor. Para mobile, as diretrizes oficiais do
+Material 3, da documentação do Android e das Human Interface Guidelines da Apple. O que adotamos de cada uma, e o que deixamos
 de fora, está em [docs/benchmark.md](docs/benchmark.md).
 
 ## As animações

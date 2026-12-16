@@ -47,6 +47,9 @@ ou Lighthouse CI). Rode 3 vezes e use a mediana em Performance.
   principal: títulos, landmarks, nomes de botões, erros anunciados.
 - Alvos de toque: 24x24 px mínimo, 44x44 px nas ações principais mobile.
 - Texto 30 a 40% maior (simule tradução) sem quebrar layout.
+- Celular real: um Android (Chrome) e um iPhone (Safari) na web, ou o
+  aparelho da plataforma no app nativo, com TalkBack ou VoiceOver.
+  Checklist de `davinci-responsivo`, `davinci-android` ou `davinci-ios`.
 
 ## 4. Metas
 
