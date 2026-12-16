@@ -1,0 +1,36 @@
+{
+  "name": "davinci",
+  "owner": {
+    "name": "dssiqueira"
+  },
+  "metadata": {
+    "description": "Skills DaVinci: interfaces sem cara de IA, com WCAG 2.2 AA, heurísticas e entrega medida",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "davinci-skills",
+      "description": "16 skills DaVinci por etapa, tipo de projeto e disciplina para criar e revisar interfaces sem cara de IA",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/davinci",
+        "./skills/davinci-acessibilidade",
+        "./skills/davinci-contexto",
+        "./skills/davinci-critica",
+        "./skills/davinci-direcao",
+        "./skills/davinci-entrega",
+        "./skills/davinci-estados",
+        "./skills/davinci-formularios",
+        "./skills/davinci-institucional",
+        "./skills/davinci-landing",
+        "./skills/davinci-movimento",
+        "./skills/davinci-painel",
+        "./skills/davinci-performance",
+        "./skills/davinci-portal",
+        "./skills/davinci-sistema",
+        "./skills/davinci-texto"
+      ]
+    }
+  ]
+}
