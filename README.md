@@ -9,7 +9,7 @@
 
 **Skills para o Claude (e outros agentes) criarem interfaces sem cara de IA,<br>na web, no Android e no iOS, com WCAG 2.2 AA, heurísticas de Nielsen e entrega medida.**
 
-[Instalar](#instalar) · [As 19 skills](#as-19-skills) · [Como usar](#como-usar) · [Benchmark](docs/benchmark.md) · [Animações ao vivo](https://dssiqueira.github.io/davinci-skills/demo/)
+[Instalar](#instalar) · [As 19 skills](#as-19-skills) · [Linha do tempo](#linha-do-tempo-o-que-usar-em-cada-etapa) · [Como usar](#como-usar) · [Benchmark](docs/benchmark.md) · [Animações ao vivo](https://dssiqueira.github.io/davinci-skills/demo/)
 
 </div>
 
