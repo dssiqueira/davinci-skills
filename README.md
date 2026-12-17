@@ -13,6 +13,16 @@
 
 </div>
 
+> [!TIP]
+> **Instale em dois comandos no Claude Code.** Grátis, licença MIT. O agente passa a começar pelo brief e só entrega depois de passar por axe, Lighthouse, teclado e leitor de tela.
+>
+> ```
+> /plugin marketplace add dssiqueira/davinci-skills
+> /plugin install davinci-skills@davinci
+> ```
+>
+> No claude.ai, Cursor, Codex ou Gemini CLI: veja [Instalar](#instalar). Ou [baixe tudo em .zip](https://github.com/dssiqueira/davinci-skills/archive/refs/heads/main.zip).
+
 ---
 
 Peça uma landing page a qualquer modelo, sem mais contexto, e ela volta
